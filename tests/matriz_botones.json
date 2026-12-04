@@ -1,0 +1,121 @@
+{
+    "GO": {
+        "pines": [
+            "A0",
+            "B0"
+        ],
+        "clave": "A0-B0"
+    },
+    "STOP": {
+        "pines": [
+            "B1",
+            "B2"
+        ],
+        "clave": "B1-B2"
+    },
+    "LEVEL": {
+        "pines": [
+            "A1",
+            "B2"
+        ],
+        "clave": "A1-B2"
+    },
+    "NG": {
+        "pines": [
+            "A1",
+            "A3"
+        ],
+        "clave": "A1-A3"
+    },
+    "PLAY": {
+        "pines": [
+            "A5",
+            "B1"
+        ],
+        "clave": "A5-B1"
+    },
+    "COLOR": {
+        "pines": [
+            "A1",
+            "A2"
+        ],
+        "clave": "A1-A2"
+    },
+    "DIS": {
+        "pines": [
+            "A2",
+            "B1"
+        ],
+        "clave": "A2-B1"
+    },
+    "SETUP": {
+        "pines": [
+            "A3",
+            "B1"
+        ],
+        "clave": "A3-B1"
+    },
+    "COACH": {
+        "pines": [
+            "A1",
+            "A4"
+        ],
+        "clave": "A1-A4"
+    },
+    "MM": {
+        "pines": [
+            "A4",
+            "B1"
+        ],
+        "clave": "A4-B1"
+    },
+    "TB": {
+        "pines": [
+            "A1",
+            "A5"
+        ],
+        "clave": "A1-A5"
+    },
+    "K": {
+        "pines": [
+            "B1",
+            "B3"
+        ],
+        "clave": "B1-B3"
+    },
+    "Q": {
+        "pines": [
+            "A1",
+            "B3"
+        ],
+        "clave": "A1-B3"
+    },
+    "R": {
+        "pines": [
+            "A1",
+            "A7"
+        ],
+        "clave": "A1-A7"
+    },
+    "B": {
+        "pines": [
+            "A7",
+            "B1"
+        ],
+        "clave": "A7-B1"
+    },
+    "N": {
+        "pines": [
+            "A1",
+            "A6"
+        ],
+        "clave": "A1-A6"
+    },
+    "P": {
+        "pines": [
+            "A6",
+            "B1"
+        ],
+        "clave": "A6-B1"
+    }
+}
