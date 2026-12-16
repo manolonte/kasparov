@@ -20,7 +20,7 @@
         ],
         "clave": "A1-B2"
     },
-    "NG": {
+    "NEW GAME": {
         "pines": [
             "A1",
             "A3"
@@ -41,7 +41,7 @@
         ],
         "clave": "A1-A2"
     },
-    "DIS": {
+    "INFO": {
         "pines": [
             "A2",
             "B1"
@@ -62,56 +62,56 @@
         ],
         "clave": "A1-A4"
     },
-    "MM": {
+    "NON AUTO": {
         "pines": [
             "A4",
             "B1"
         ],
         "clave": "A4-B1"
     },
-    "TB": {
+    "TAKE BACK": { 
         "pines": [
             "A1",
             "A5"
         ],
         "clave": "A1-A5"
     },
-    "K": {
+    "KING": {
         "pines": [
             "B1",
             "B3"
         ],
         "clave": "B1-B3"
     },
-    "Q": {
+    "QUEEN": {
         "pines": [
             "A1",
             "B3"
         ],
         "clave": "A1-B3"
     },
-    "R": {
+    "ROOK": {
         "pines": [
             "A1",
             "A7"
         ],
         "clave": "A1-A7"
     },
-    "B": {
+    "BISHOP": {
         "pines": [
             "A7",
             "B1"
         ],
         "clave": "A7-B1"
     },
-    "N": {
+    "KNIGHT": {
         "pines": [
             "A1",
             "A6"
         ],
         "clave": "A1-A6"
     },
-    "P": {
+    "PAWN": {
         "pines": [
             "A6",
             "B1"
