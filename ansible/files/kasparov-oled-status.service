@@ -1,0 +1,16 @@
+[Unit]
+Description=Kasparov OLED status display
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/python3 /opt/kasparov/oled_status.py
+WorkingDirectory=/opt/kasparov
+Restart=always
+RestartSec=5
+User=root
+TimeoutStopSec=30
+
+[Install]
+WantedBy=multi-user.target

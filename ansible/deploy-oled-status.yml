@@ -1,0 +1,77 @@
+---
+- name: Deploy Kasparov OLED status service
+  hosts: all
+  become: true
+  gather_facts: false
+
+  vars:
+    kasparov_install_dir: /opt/kasparov
+    kasparov_script_name: oled_status.py
+    kasparov_service_name: kasparov-oled-status.service
+
+  tasks:
+    - name: Ensure base system packages are installed
+      ansible.builtin.apt:
+        name:
+          - python3
+          - python3-pip
+          - python3-pil
+          - i2c-tools
+        state: present
+        update_cache: true
+
+    - name: Ensure Python OLED dependencies are installed
+      ansible.builtin.pip:
+        name:
+          - luma.oled
+        extra_args: --break-system-packages
+        executable: pip3
+
+    - name: Ensure installation directory exists
+      ansible.builtin.file:
+        path: "{{ kasparov_install_dir }}"
+        state: directory
+        owner: root
+        group: root
+        mode: "0755"
+
+    - name: Deploy OLED status script
+      ansible.builtin.copy:
+        src: "{{ playbook_dir }}/../scripts/{{ kasparov_script_name }}"
+        dest: "{{ kasparov_install_dir }}/{{ kasparov_script_name }}"
+        owner: root
+        group: root
+        mode: "0755"
+      notify: Restart OLED status service
+
+    - name: Deploy systemd service unit
+      ansible.builtin.copy:
+        src: "{{ playbook_dir }}/files/{{ kasparov_service_name }}"
+        dest: "/etc/systemd/system/{{ kasparov_service_name }}"
+        owner: root
+        group: root
+        mode: "0644"
+      notify:
+        - Reload systemd
+        - Restart OLED status service
+
+    - name: Enable OLED status service at boot
+      ansible.builtin.systemd:
+        name: "{{ kasparov_service_name }}"
+        enabled: true
+        daemon_reload: true
+
+    - name: Ensure OLED status service is started
+      ansible.builtin.systemd:
+        name: "{{ kasparov_service_name }}"
+        state: started
+
+  handlers:
+    - name: Reload systemd
+      ansible.builtin.systemd:
+        daemon_reload: true
+
+    - name: Restart OLED status service
+      ansible.builtin.systemd:
+        name: "{{ kasparov_service_name }}"
+        state: restarted
