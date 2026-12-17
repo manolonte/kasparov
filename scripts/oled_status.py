@@ -61,12 +61,15 @@ def draw_status(device, ip_address: str | None) -> None:
             draw.text((4, YELLOW_HEIGHT + 6), "Not connected", fill="white")
 
 
-def draw_message(device, title: str, message: str) -> None:
+def draw_message(device, title: str, lines) -> None:
     with canvas(device) as draw:
         draw.rectangle(device.bounding_box, outline="white", fill="black")
         draw.text((4, 2), title, fill="white")
         draw.line((0, YELLOW_HEIGHT, WIDTH - 1, YELLOW_HEIGHT), fill="white")
-        draw.text((4, YELLOW_HEIGHT + 10), message, fill="white")
+        y = YELLOW_HEIGHT + 6
+        for line in lines:
+            draw.text((4, y), line, fill="white")
+            y += 14
 
 
 def _handle_sigterm(signum, frame) -> None:
@@ -101,17 +104,19 @@ def main() -> None:
     device = ssd1306(serial, width=WIDTH, height=HEIGHT)
 
     if args.final_message:
-        draw_message(device, "Kasparov Team Mate", "You can unplug me now")
+        draw_message(device, "Kasparov Team Mate", ["You can unplug", "me now"])
         while True:
             time.sleep(60)
         return
 
     run_status_loop(device)
 
-    # Shutdown sequence: show shutting down, then final message
-    draw_message(device, "Kasparov Team Mate", "Shutting down...")
-    time.sleep(2)
-    draw_message(device, "Kasparov Team Mate", "You can unplug me now")
+    # Shutdown sequence: keep "Shutting down..." visible, then show final near the end
+    draw_message(device, "Kasparov Team Mate", ["Shutting down..."])
+    # Wait most of TimeoutStopSec (service sets 30s), then show final
+    for _ in range(24 * 10):
+        time.sleep(0.1)
+    draw_message(device, "Kasparov Team Mate", ["You can unplug", "me now"])
     # Hold until killed
     while True:
         time.sleep(60)
