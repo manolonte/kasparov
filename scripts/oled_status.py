@@ -104,7 +104,7 @@ def main() -> None:
     device = ssd1306(serial, width=WIDTH, height=HEIGHT)
 
     if args.final_message:
-        draw_message(device, "Kasparov Team Mate", ["You can unplug", "me now"])
+        draw_message(device, "Kasparov Team Mate", ["Wait a few minutes", "and unplug me", "Good bye"])
         while True:
             time.sleep(60)
         return
@@ -116,7 +116,7 @@ def main() -> None:
     # Wait most of TimeoutStopSec (service sets 30s), then show final
     for _ in range(24 * 10):
         time.sleep(0.1)
-    draw_message(device, "Kasparov Team Mate", ["You can unplug", "me now"])
+    draw_message(device, "Kasparov Team Mate", ["Wait a few minutes", "and unplug me", "Good bye"])
     # Hold until killed
     while True:
         time.sleep(60)
